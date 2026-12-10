@@ -958,3 +958,13 @@ create policy photos_member_write on storage.objects for insert to authenticated
   with check (bucket_id = 'service-photos' and public.can_write(((storage.foldername(name))[1])::uuid));
 create policy photos_member_delete on storage.objects for delete to authenticated
   using (bucket_id = 'service-photos' and public.can_write(((storage.foldername(name))[1])::uuid));
+
+-- =====================================================================
+-- Permisos de la API (Data API). Supabase puede crear proyectos sin
+-- otorgar acceso automático a tablas nuevas; RLS sigue filtrando las filas.
+-- =====================================================================
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+grant select on public.plans to anon;
+grant execute on all functions in schema public to authenticated, service_role;
